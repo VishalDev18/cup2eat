@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto; /* Lenis manages smooth scrolling */
+    color: #1F2937;
+    background-color: #FFF8E7;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFF8E7;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  /* Clear WCAG AA keyboard focus ring */
+  :focus-visible {
+    outline: 2px solid #2E7D32;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Fluid type helpers */
+.text-fluid-hero {
+  font-size: clamp(2.25rem, 4.8vw + 0.9rem, 4.25rem);
+  line-height: 1.08;
+}
+
+.text-fluid-h2 {
+  font-size: clamp(1.75rem, 2.8vw + 0.7rem, 2.85rem);
+  line-height: 1.15;
+}
+
+.text-fluid-h3 {
+  font-size: clamp(1.2rem, 1.2vw + 0.8rem, 1.5rem);
+  line-height: 1.25;
+}
+
+.text-fluid-lead {
+  font-size: clamp(1rem, 0.55vw + 0.88rem, 1.2rem);
+  line-height: 1.65;
+}
+
+/* Lenis recommended rules */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Skeleton shimmer animation (opacity only for 60fps) */
+@keyframes shimmerPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.skeleton-shimmer {
+  animation: shimmerPulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+/* Hide scrollbar neatly on horizontal mobile filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
